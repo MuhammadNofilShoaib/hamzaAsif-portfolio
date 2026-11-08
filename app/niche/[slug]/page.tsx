@@ -1,5 +1,6 @@
 import { niches } from "@/data/niches";
 import { notFound } from "next/navigation";
+import VideoPlayer from "@/components/VideoPlayer";
 
 export default async function NichePage({
   params,
@@ -23,13 +24,11 @@ export default async function NichePage({
         {/* VIDEOS */}
         {niche.videos.map((vid) => (
           <div key={vid.title} className="bg-white p-3 rounded-xl text-black">
-            <div className="aspect-video">
-              <iframe
-                className="w-full h-full rounded-xl"
-                src={vid.embedUrl}
-                allowFullScreen
-              />
-            </div>
+            <VideoPlayer
+              embedUrl={vid.embedUrl}
+              title={vid.title}
+              aspectRatio="16/9"
+            />
 
             <h3 className="mt-3 font-medium">{vid.title}</h3>
 
@@ -50,20 +49,14 @@ export default async function NichePage({
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {niche.shorts.map((short) => (
-                <div key={short.title} className="aspect-[9/16]">
-                  {/* <iframe
-                    className="w-full h-full rounded-xl"
-                    src={short.embedUrl}
-                    allowFullScreen
-                  /> */}
-                  <div className="w-full max-w-[300px] mx-auto">
-                    <div className="relative w-full h-[80vh] md:h-[500px] rounded-xl overflow-hidden">
-                      <iframe
-                        className="absolute top-0 left-0 w-full h-full"
-                        src={short.embedUrl}
-                        allowFullScreen
-                      />
-                    </div>
+                <div key={short.title} className="w-full max-w-[300px] mx-auto">
+                  <div className="relative w-full h-[80vh] md:h-[500px] rounded-xl overflow-hidden">
+                    <VideoPlayer
+                      embedUrl={short.embedUrl}
+                      title={short.title}
+                      aspectRatio="9/16"
+                      className="absolute top-0 left-0"
+                    />
                   </div>
                 </div>
               ))}
