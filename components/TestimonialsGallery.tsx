@@ -3,7 +3,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 
-const screenshots = Array.from({ length: 14 }, (_, index) => ({
+const screenshots = Array.from({ length: 12 }, (_, index) => ({
   src: `/t${index + 1}.png`,
   alt: `Content performance screenshot ${index + 1}`,
 }));

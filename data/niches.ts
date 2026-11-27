@@ -48,6 +48,11 @@ export const niches = [
         title: "Pink Bronko V2",
         embedUrl: "https://drive.google.com/file/d/19mMaeUhH58KvOO8cP_KOdBv0Dc1b7X2X/preview",
         tags: ["Vlog", "Daily life"]
+      },
+      {
+        title: "Violet X Formula Drift",
+        embedUrl: "https://drive.google.com/file/d/1xRmcnRDDPAErP39HwEyGic_ZsGOxq5rM/preview",
+        tags: ["Vlog", "Daily life"]
       }
     ],
     shorts: [],
